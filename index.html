@@ -3,274 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>José Francisco Mariano — Portfólio</title>
-<meta name="description" content="Portfólio de José Francisco Mariano dos Santos — Redes, Segurança e Desenvolvimento assistido por IA.">
+<title>portfolio.md — José Francisco Mariano</title>
+<meta name="description" content="José Francisco Mariano dos Santos — redes, segurança e desenvolvimento. Crato, CE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
+  /* paleta everblush — a mesma do meu debian */
   :root{
-    --bg:#0b0f14; --surface:#111923; --surface-2:#172230; --line:#223042;
-    --text:#e6edf3; --muted:#92a0b0; --accent:#2dd4bf; --accent-2:#38bdf8;
-    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
-    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --bg:#141b1e; --bar:#0f1417; --cur:#1e2629; --fg:#dadada; --nr:#3f484c; --mk:#4f595d;
+    --red:#e57474; --green:#8ccf7e; --yellow:#e5c76b; --blue:#67b0e8; --mag:#c47fd5; --cyan:#6cbfbf; --gray:#8a9396;
+    --lh:1.75;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
-  section{padding:72px 0;border-top:1px solid var(--line)}
-  h2{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-family:var(--mono);margin-bottom:28px;font-weight:600}
-  h2::before{content:"// "}
-  .muted{color:var(--muted)}
+  html{background:var(--bg)}
+  body{color:var(--fg);font:15px/var(--lh) "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased;padding:2.2em 0 4.4em}
+  ::selection{background:#2d3a3f}
 
-  /* NAV */
-  nav{position:sticky;top:0;z-index:50;background:rgba(11,15,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .brand{font-family:var(--mono);font-weight:700;letter-spacing:.04em}
-  .brand span{color:var(--accent)}
-  .nav-links{display:flex;gap:22px;align-items:center}
-  .nav-links a{font-size:14px;color:var(--muted);transition:color .2s}
-  .nav-links a:hover{color:var(--text)}
-  #langBtn{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);padding:6px 12px;border-radius:7px;cursor:pointer;transition:.2s}
-  #langBtn:hover{border-color:var(--accent);color:var(--accent)}
-  @media(max-width:620px){.nav-links a:not(#langWrap a){display:none}}
+  /* tabline */
+  .tabs{position:fixed;top:0;left:0;right:0;height:2.2em;background:var(--bar);display:flex;align-items:stretch;z-index:5;font-size:13px}
+  .tabs a,.tabs span{display:flex;align-items:center;padding:0 1.2em;color:var(--gray);text-decoration:none}
+  .tabs .on{background:var(--bg);color:var(--fg)}
+  .tabs a:hover{color:var(--fg)}
+  .tabs .sp{flex:1}
+  .lang{cursor:pointer;border:0;background:none;font:inherit;color:var(--gray);padding:0 1.2em}
+  .lang b{color:var(--bg);background:var(--yellow);padding:0 .45em;font-weight:700}
 
-  /* HERO */
-  .hero{padding:100px 0 84px;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;inset:0;z-index:-1;
-    background:radial-gradient(640px 320px at 78% -10%,rgba(45,212,191,.14),transparent 60%),
-               radial-gradient(520px 300px at 10% 10%,rgba(56,189,248,.10),transparent 55%)}
-  .tag{font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:18px}
-  .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
-  .hero h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .role{font-size:clamp(17px,2.4vw,22px);color:var(--muted);margin-bottom:22px;font-weight:500}
-  .lead{max-width:620px;font-size:17px;color:var(--muted);margin-bottom:34px}
-  .btns{display:flex;gap:14px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:9px;font-size:15px;font-weight:600;transition:.2s;border:1px solid transparent}
-  .btn.primary{background:var(--accent);color:#04201c}
-  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px -10px var(--accent)}
-  .btn.ghost{border-color:var(--line);color:var(--text)}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  /* buffer */
+  main{max-width:62rem;margin:0 auto;padding:1.4em 1em 1em 0;counter-reset:ln}
+  .l{display:flex}
+  .l::before{counter-increment:ln;content:counter(ln);flex:none;width:5ch;padding-right:2ch;text-align:right;color:var(--nr);user-select:none}
+  .l:hover{background:var(--cur)}
+  .l:hover::before{color:var(--yellow)}
+  .t{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:break-word}
+  .row{display:flex;justify-content:space-between;flex-wrap:wrap;column-gap:3ch}
+  .e::before{content:"~";counter-increment:none;color:#2c4a5c}
+  .e:hover{background:none}
 
-  /* ABOUT */
-  .about p{font-size:17px;max-width:720px;color:#c7d2dd}
-  .about p+p{margin-top:16px}
-  .facts{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px}
-  .fact .n{font-size:28px;font-weight:800;color:var(--accent);font-family:var(--mono)}
-  .fact .l{font-size:13px;color:var(--muted)}
+  .mk{color:var(--mk)}
+  .h1{color:var(--red);font-weight:700}
+  .h2{color:var(--yellow);font-weight:700}
+  .h3{color:var(--blue);font-weight:700}
+  .k{color:var(--mag)}
+  .g{color:var(--gray)}
+  .c{color:var(--mk);font-style:italic;font-variant-ligatures:none}
+  .ok{color:var(--green)}
+  a{white-space:nowrap;color:var(--cyan);text-decoration:underline;text-decoration-color:#6cbfbf55;text-underline-offset:3px}
+  a:hover{background:var(--cyan);color:var(--bg);text-decoration:none}
 
-  /* SKILLS */
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
-  .skill h3{font-size:14px;font-family:var(--mono);color:var(--accent-2);margin-bottom:12px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{font-size:13px;background:var(--surface-2);border:1px solid var(--line);color:#cdd8e2;padding:5px 11px;border-radius:999px}
+  /* statusline + cmdline */
+  .st{position:fixed;left:0;right:0;bottom:2.2em;height:2.2em;background:var(--bar);display:flex;align-items:center;font-size:13px;z-index:5}
+  .st span{padding:0 1em;white-space:nowrap}
+  .mode{background:var(--green);color:var(--bg);font-weight:700;align-self:stretch;display:flex;align-items:center}
+  .st .sp{flex:1}
+  .st .pos{background:#232c30;align-self:stretch;display:flex;align-items:center}
+  .cmd{position:fixed;left:0;right:0;bottom:0;height:2.2em;background:var(--bg);color:var(--gray);font-size:13px;display:flex;align-items:center;padding:0 1em;z-index:5}
 
-  /* PROJECTS */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;transition:.25s;position:relative}
-  .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 40px -22px rgba(45,212,191,.5)}
-  .card .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-  .card h3{font-size:19px;font-weight:700}
-  .card .kind{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid var(--line);padding:3px 9px;border-radius:6px}
-  .card p{color:var(--muted);font-size:15px;flex:1}
-  .card .tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
-  .card .tag2{font-size:12px;font-family:var(--mono);color:#9fb0c0;background:var(--surface-2);padding:3px 9px;border-radius:6px}
-  .card .link{font-size:14px;font-weight:600;color:var(--accent);font-family:var(--mono)}
-  .card .link:hover{text-decoration:underline}
-
-  /* ACHIEVEMENTS */
-  .ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-  .ach .item{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);border-radius:10px;padding:16px 18px}
-  .ach .item b{display:block;font-size:16px}
-  .ach .item span{font-size:14px;color:var(--muted)}
-
-  /* CONTACT */
-  .contact{text-align:center}
-  .contact h2{text-align:left}
-  .contact .big{font-size:clamp(24px,4vw,34px);font-weight:800;margin-bottom:10px}
-  .contact p{color:var(--muted);max-width:520px;margin:0 auto 28px}
-  .clinks{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-
-  footer{padding:32px 0;text-align:center;color:var(--muted);font-size:13px;font-family:var(--mono)}
-  .note{font-size:12px;color:var(--muted);margin-top:14px;font-family:var(--mono)}
+  @media (max-width:640px){
+    body{font-size:13px}
+    .l::before{width:3.5ch;padding-right:1.4ch}
+    .hide-s{display:none!important}
+    .tabs a,.tabs span,.lang{padding:0 .8em}
+  }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top">JFM<span>.dev</span></a>
-    <div class="nav-links">
-      <a href="#about" data-i18n data-pt="Sobre" data-en="About">Sobre</a>
-      <a href="#skills" data-i18n data-pt="Habilidades" data-en="Skills">Habilidades</a>
-      <a href="#projects" data-i18n data-pt="Projetos" data-en="Projects">Projetos</a>
-      <a href="#contact" data-i18n data-pt="Contato" data-en="Contact">Contato</a>
-      <span id="langWrap"><button id="langBtn">EN</button></span>
-    </div>
-  </div>
+<nav class="tabs">
+  <span class="on">portfolio.md</span>
+  <a href="curriculo.pdf" target="_blank">curriculo.pdf</a>
+  <a class="hide-s" href="https://github.com/Jose-Francisco-Mariano-Dos-Santos" target="_blank">github</a>
+  <span class="sp"></span>
+  <button class="lang" id="lang" title="mudar idioma / switch language"></button>
 </nav>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="tag" data-i18n data-pt="Crato, Ceará · Brasil" data-en="Crato, Ceará · Brazil">Crato, Ceará · Brasil</div>
-    <h1>José Francisco <span class="grad">Mariano</span></h1>
-    <div class="role" data-i18n data-pt="Redes & Segurança · Desenvolvimento assistido por IA" data-en="Networks & Security · AI-assisted Development">Redes & Segurança · Desenvolvimento assistido por IA</div>
-    <p class="lead" data-i18n
-       data-pt="Estudante de Técnico em Informática para Internet (IFCE). Construo sistemas e infraestrutura com foco em redes, segurança e automação — e uso IA para prototipar rápido, sempre com versionamento, testes e revisão de código."
-       data-en="Information Technology student (IFCE). I build systems and infrastructure focused on networks, security and automation — using AI to prototype fast, always with version control, tests and code review.">
-       Estudante de Técnico em Informática para Internet (IFCE). Construo sistemas e infraestrutura com foco em redes, segurança e automação — e uso IA para prototipar rápido, sempre com versionamento, testes e revisão de código.</p>
-    <div class="btns">
-      <a class="btn primary" href="#projects" data-i18n data-pt="Ver projetos" data-en="View projects">Ver projetos</a>
-      <a class="btn ghost" href="curriculo.pdf" target="_blank" data-i18n data-pt="Baixar currículo (PDF)" data-en="Download résumé (PDF)">Baixar currículo (PDF)</a>
-      <a class="btn ghost" href="https://github.com/Jose-Francisco-Mariano-Dos-Santos" target="_blank">GitHub</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/jose-francisco-mariano" target="_blank">LinkedIn</a>
-    </div>
-  </div>
-</header>
+<main id="buf">
+  <div class="l"><span class="t"><span class="mk"># </span><span class="h1">José Francisco Mariano dos Santos</span></span></div>
+  <div class="l"><span class="t" data-pt="Estudante de Informática para Internet no IFCE, em Crato (CE)." data-en="Information Technology student at IFCE, in Crato, Brazil.">Estudante de Informática para Internet no IFCE, em Crato (CE).</span></div>
+  <div class="l"><span class="t g" data-pt="Redes, segurança e desenvolvimento — procurando estágio." data-en="Networks, security and development — looking for an internship.">Redes, segurança e desenvolvimento — procurando estágio.</span></div>
+  <div class="l"><span class="t"> </span></div>
+  <div class="l"><span class="t"><a href="curriculo.pdf" target="_blank" data-pt="currículo (pdf)" data-en="résumé (pdf)">currículo (pdf)</a>   <a href="https://github.com/Jose-Francisco-Mariano-Dos-Santos" target="_blank">github</a>   <a href="https://www.linkedin.com/in/jose-francisco-mariano" target="_blank">linkedin</a>   <a href="mailto:josefranciscomariano.santos@gmail.com">e-mail</a></span></div>
+  <div class="l"><span class="t"> </span></div>
 
-<section class="about" id="about">
-  <div class="wrap">
-    <h2 data-i18n data-pt="Sobre" data-en="About">Sobre</h2>
-    <p data-i18n
-       data-pt="Tenho base sólida em algoritmos e resolução de problemas — comprovada por medalhas em olimpíadas científicas e classificação nacional em robótica (FIRA). Minha força está em entender os conceitos e as relações entre tecnologias, o que me permite orquestrar ferramentas e IA para construir projetos de forma padronizada e segura."
-       data-en="I have a solid foundation in algorithms and problem-solving — proven by medals in science olympiads and a national qualification in robotics (FIRA). My strength is understanding the concepts and relationships between technologies, which lets me orchestrate tools and AI to build projects in a standardized, secure way.">
-       Tenho base sólida em algoritmos e resolução de problemas — comprovada por medalhas em olimpíadas científicas e classificação nacional em robótica (FIRA). Minha força está em entender os conceitos e as relações entre tecnologias, o que me permite orquestrar ferramentas e IA para construir projetos de forma padronizada e segura.</p>
-    <div class="facts">
-      <div class="fact"><div class="n">5+</div><div class="l" data-i18n data-pt="linguagens em projeto" data-en="languages in projects">linguagens em projeto</div></div>
-      <div class="fact"><div class="n">4</div><div class="l" data-i18n data-pt="olimpíadas premiadas" data-en="award-winning olympiads">olimpíadas premiadas</div></div>
-      <div class="fact"><div class="n">FIRA</div><div class="l" data-i18n data-pt="fase nacional (robótica)" data-en="national phase (robotics)">fase nacional (robótica)</div></div>
-    </div>
-  </div>
-</section>
+  <div class="l"><span class="t"><span class="mk">## </span><span class="h2" data-pt="sobre" data-en="about">sobre</span></span></div>
+  <div class="l"><span class="t" data-pt="Gosto de entender como as coisas funcionam por baixo: rede, sistema, compilador. Tenho medalha de ouro na OBG, prata na ONEE e cheguei à fase nacional da FIRA com o grupo de robótica do IFCE."
+                                 data-en="I like understanding how things work underneath: networks, operating systems, compilers. I have a gold medal at OBG, silver at ONEE, and reached the national phase of FIRA with the IFCE robotics team.">Gosto de entender como as coisas funcionam por baixo: rede, sistema, compilador. Tenho medalha de ouro na OBG, prata na ONEE e cheguei à fase nacional da FIRA com o grupo de robótica do IFCE.</span></div>
+  <div class="l"><span class="t" data-pt="Uso IA para prototipar rápido, mas tudo passa por Git, testes e revisão antes de virar código de verdade."
+                                 data-en="I use AI to prototype fast, but everything goes through Git, tests and review before it becomes real code.">Uso IA para prototipar rápido, mas tudo passa por Git, testes e revisão antes de virar código de verdade.</span></div>
+  <div class="l"><span class="t"> </span></div>
 
-<section id="skills">
-  <div class="wrap">
-    <h2 data-i18n data-pt="Habilidades" data-en="Skills">Habilidades</h2>
-    <div class="skills">
-      <div class="skill">
-        <h3 data-i18n data-pt="Linguagens" data-en="Languages">Linguagens</h3>
-        <div class="chips"><span class="chip">Python</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">Lua</span><span class="chip">JavaScript</span><span class="chip">Rust</span><span class="chip">Java</span></div>
-      </div>
-      <div class="skill">
-        <h3 data-i18n data-pt="Redes & Segurança" data-en="Networks & Security">Redes & Segurança</h3>
-        <div class="chips"><span class="chip">TCP/IP</span><span class="chip">Tor / obfs4</span><span class="chip">Xray / VPS</span><span class="chip">Proxies</span><span class="chip" data-i18n data-pt="Criptografia" data-en="Cryptography">Criptografia</span><span class="chip">Pentest</span></div>
-      </div>
-      <div class="skill">
-        <h3 data-i18n data-pt="Infra & Ferramentas" data-en="Infra & Tools">Infra & Ferramentas</h3>
-        <div class="chips"><span class="chip">Linux (Debian)</span><span class="chip">Git / GitHub</span><span class="chip">Docker</span><span class="chip">Flutter</span><span class="chip">Arduino</span></div>
-      </div>
-      <div class="skill">
-        <h3 data-i18n data-pt="Diferencial" data-en="Edge">Diferencial</h3>
-        <div class="chips"><span class="chip" data-i18n data-pt="Orquestração de IA (LLMs)" data-en="AI orchestration (LLMs)">Orquestração de IA (LLMs)</span><span class="chip" data-i18n data-pt="Prototipagem rápida" data-en="Rapid prototyping">Prototipagem rápida</span><span class="chip">Code review</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+  <div class="l"><span class="t"><span class="mk">## </span><span class="h2" data-pt="projetos" data-en="projects">projetos</span></span></div>
+  <div class="l"><span class="t"> </span></div>
 
-<section id="projects">
-  <div class="wrap">
-    <h2 data-i18n data-pt="Projetos em destaque" data-en="Featured projects">Projetos em destaque</h2>
-    <div class="grid">
+  <div class="l"><span class="t row"><span><span class="mk">### </span><span class="h3" data-pt="Calculadora de Matrizes" data-en="Matrix Calculator">Calculadora de Matrizes</span></span><span class="k">python · json</span></span></div>
+  <div class="l"><span class="t" data-pt="Programa de terminal que fiz do zero para criar, comparar e operar matrizes, com tratamento de erros e os dados salvos em JSON."
+                                 data-en="A terminal program I wrote from scratch to create, compare and operate on matrices, with error handling and data saved as JSON.">Programa de terminal que fiz do zero para criar, comparar e operar matrizes, com tratamento de erros e os dados salvos em JSON.</span></div>
+  <div class="l"><span class="t"><span class="mk">→ </span><a href="https://github.com/Jose-Francisco-Mariano-Dos-Santos" target="_blank" data-pt="código" data-en="code">código</a></span></div>
+  <div class="l"><span class="t"> </span></div>
 
-      <article class="card">
-        <div class="top"><h3>Calculadora de Matrizes</h3><span class="kind" data-i18n data-pt="autoral" data-en="original">autoral</span></div>
-        <p data-i18n
-           data-pt="Sistema 100% autoral em Python (linha de comando) para criar, comparar e operar matrizes — como uma calculadora científica — com tratamento de erros e persistência de dados em JSON."
-           data-en="A fully original Python CLI to create, compare and operate on matrices — like a scientific calculator — with error handling and JSON data persistence.">
-           Sistema 100% autoral em Python (linha de comando) para criar, comparar e operar matrizes — como uma calculadora científica — com tratamento de erros e persistência de dados em JSON.</p>
-        <div class="tags"><span class="tag2">Python</span><span class="tag2">JSON</span><span class="tag2">CLI</span></div>
-        <a class="link" data-repo="matrizes" href="https://github.com/Jose-Francisco-Mariano-Dos-Santos" target="_blank">&lt;/&gt; GitHub →</a>
-      </article>
+  <div class="l"><span class="t row"><span><span class="mk">### </span><span class="h3" data-pt="Tradutor de Mangá" data-en="Manga Translator">Tradutor de Mangá</span></span><span class="k">flutter · python · ocr</span></span></div>
+  <div class="l"><span class="t" data-pt="App Android e script em Python que leem o texto dos balões por OCR, traduzem e escrevem a tradução no lugar. Funciona offline no celular (ML Kit). Coreano, japonês, chinês e inglês para português."
+                                 data-en="Android app and Python script that read speech-bubble text via OCR, translate it and write the translation back in place. Works offline on the phone (ML Kit). Korean, Japanese, Chinese and English to Portuguese.">App Android e script em Python que leem o texto dos balões por OCR, traduzem e escrevem a tradução no lugar. Funciona offline no celular (ML Kit). Coreano, japonês, chinês e inglês para português.</span></div>
+  <div class="l"><span class="t"><span class="mk">→ </span><a href="https://github.com/Jose-Francisco-Mariano-Dos-Santos" target="_blank" data-pt="código" data-en="code">código</a></span></div>
+  <div class="l"><span class="t"> </span></div>
 
-      <article class="card">
-        <div class="top"><h3>Tradutor de Mangá</h3><span class="kind">app</span></div>
-        <p data-i18n
-           data-pt="Aplicativo Android (Flutter) e script Python que leem o texto por OCR, traduzem e reinserem a tradução dentro do balão. Funciona offline no dispositivo (ML Kit). Coreano, japonês, chinês e inglês → português."
-           data-en="Android app (Flutter) and Python script that read text via OCR, translate it and place the translation back into the speech bubble. Works offline on-device (ML Kit). Korean, Japanese, Chinese and English → Portuguese.">
-           Aplicativo Android (Flutter) e script Python que leem o texto por OCR, traduzem e reinserem a tradução dentro do balão. Funciona offline no dispositivo (ML Kit). Coreano, japonês, chinês e inglês → português.</p>
-        <div class="tags"><span class="tag2">Flutter</span><span class="tag2">Dart</span><span class="tag2">Python</span><span class="tag2">OCR</span><span class="tag2">ML Kit</span></div>
-        <a class="link" data-repo="tradutor" href="https://github.com/Jose-Francisco-Mariano-Dos-Santos" target="_blank">&lt;/&gt; GitHub →</a>
-      </article>
+  <div class="l"><span class="t row"><span><span class="mk">### </span><span class="h3" data-pt="Infraestrutura de rede e túnel" data-en="Network and tunnel setup">Infraestrutura de rede e túnel</span></span><span class="k">linux · tor · xray</span></span></div>
+  <div class="l"><span class="t" data-pt="A rede da escola bloqueia UDP e portas altas. Montei túneis Tor (obfs4 e webtunnel), pontes privadas e Xray numa VPS, com um script que vigia a conexão."
+                                 data-en="My school's network blocks UDP and high ports. I set up Tor tunnels (obfs4 and webtunnel), private bridges and Xray on a VPS, with a script that watches the connection.">A rede da escola bloqueia UDP e portas altas. Montei túneis Tor (obfs4 e webtunnel), pontes privadas e Xray numa VPS, com um script que vigia a conexão.</span></div>
+  <div class="l"><span class="t"> </span></div>
 
-      <article class="card">
-        <div class="top"><h3 data-i18n data-pt="Infraestrutura de Rede / Túnel" data-en="Network / Tunnel Infra">Infraestrutura de Rede / Túnel</h3><span class="kind">infra</span></div>
-        <p data-i18n
-           data-pt="Infraestrutura em Linux para contornar restrições de rede: túneis Tor (obfs4 / webtunnel), Xray sobre VPS, pontes privadas e navegador com PAC. Lida com bloqueio de UDP e portas altas."
-           data-en="Linux infrastructure to bypass network restrictions: Tor tunnels (obfs4 / webtunnel), Xray over VPS, private bridges and a PAC-configured browser. Handles UDP and high-port blocking.">
-           Infraestrutura em Linux para contornar restrições de rede: túneis Tor (obfs4 / webtunnel), Xray sobre VPS, pontes privadas e navegador com PAC. Lida com bloqueio de UDP e portas altas.</p>
-        <div class="tags"><span class="tag2">Linux</span><span class="tag2">Tor</span><span class="tag2">Xray</span><span class="tag2">Shell</span><span class="tag2" data-i18n data-pt="Redes" data-en="Networking">Redes</span></div>
-        <a class="link" data-repo="tunel" href="https://github.com/Jose-Francisco-Mariano-Dos-Santos" target="_blank">&lt;/&gt; GitHub →</a>
-      </article>
+  <div class="l"><span class="t row"><span><span class="mk">### </span><span class="h3" data-pt="Minha configuração do Neovim" data-en="My Neovim config">Minha configuração do Neovim</span></span><span class="k">lua</span></span></div>
+  <div class="l"><span class="t" data-pt="Este site imita ela. São mais de 100 módulos meus: tabelas markdown desenhadas dentro do editor, perfis de compilação C/C++ com o assembly ao lado, e deduplicação de pacotes do Mason por hardlink."
+                                 data-en="This site imitates it. Over 100 modules of my own: markdown tables drawn inside the editor, C/C++ compile profiles with the assembly side by side, and Mason package deduplication via hardlinks.">Este site imita ela. São mais de 100 módulos meus: tabelas markdown desenhadas dentro do editor, perfis de compilação C/C++ com o assembly ao lado, e deduplicação de pacotes do Mason por hardlink.</span></div>
+  <div class="l"><span class="t"><span class="mk">→ </span><a href="https://github.com/Jose-Francisco-Mariano-Dos-Santos/neovim_save" target="_blank" data-pt="código" data-en="code">código</a></span></div>
+  <div class="l"><span class="t"> </span></div>
 
-      <article class="card">
-        <div class="top"><h3 data-i18n data-pt="Config autoral do Neovim" data-en="Custom Neovim config">Config autoral do Neovim</h3><span class="kind">dev</span></div>
-        <p data-i18n
-           data-pt="Configuração do Neovim em Lua com 100+ módulos próprios: tabelas markdown renderizadas inline, perfis de compilação C/C++ com visualização do assembly, e deduplicação de pacotes via hardlink."
-           data-en="A Neovim setup in Lua with 100+ custom modules: markdown tables rendered inline, C/C++ compile profiles with assembly view, and package deduplication via hardlinks.">
-           Configuração do Neovim em Lua com 100+ módulos próprios: tabelas markdown renderizadas inline, perfis de compilação C/C++ com visualização do assembly, e deduplicação de pacotes via hardlink.</p>
-        <div class="tags"><span class="tag2">Lua</span><span class="tag2">Neovim</span><span class="tag2">Tree-sitter</span></div>
-        <a class="link" href="https://github.com/Jose-Francisco-Mariano-Dos-Santos/neovim_save" target="_blank">&lt;/&gt; GitHub →</a>
-      </article>
+  <div class="l"><span class="t c" data-pt="<!-- também: carro 4WD com Arduino, robôs no Webots para a FIRA, servidor de Terraria, jogo no Roblox -->" data-en="<!-- also: 4WD Arduino car, Webots robots for FIRA, a Terraria server, a Roblox game -->">&lt;!-- também: carro 4WD com Arduino, robôs no Webots para a FIRA, servidor de Terraria, jogo no Roblox --&gt;</span></div>
+  <div class="l"><span class="t"> </span></div>
 
-    </div>
-    <p class="note" data-i18n
-       data-pt="// mais projetos no meu GitHub — robótica (WeBots/FIRA), carro 4WD com Arduino, servidor Terraria, jogo em Roblox."
-       data-en="// more projects on my GitHub — robotics (WeBots/FIRA), 4WD Arduino car, Terraria server, Roblox game.">
-       // mais projetos no meu GitHub — robótica (WeBots/FIRA), carro 4WD com Arduino, servidor Terraria, jogo em Roblox.</p>
-  </div>
-</section>
+  <div class="l"><span class="t"><span class="mk">## </span><span class="h2" data-pt="habilidades" data-en="skills">habilidades</span></span></div>
+  <div class="l"><span class="t"><span class="mk">- </span><span class="k" data-pt="linguagens " data-en="languages  ">linguagens </span>  python, c, c++, lua, javascript <span class="g" data-pt="(aprendendo rust e java)" data-en="(learning rust and java)">(aprendendo rust e java)</span></span></div>
+  <div class="l"><span class="t"><span class="mk">- </span><span class="k" data-pt="redes      " data-en="networking ">redes      </span>  tcp/ip, tor, xray, proxies, <span data-pt="criptografia" data-en="cryptography">criptografia</span>, pentest</span></div>
+  <div class="l"><span class="t"><span class="mk">- </span><span class="k">infra      </span>  linux (debian), git, docker, arduino, flutter</span></div>
+  <div class="l"><span class="t"><span class="mk">- </span><span class="k" data-pt="idiomas    " data-en="spoken     ">idiomas    </span>  <span data-pt="português nativo, inglês intermediário" data-en="portuguese (native), english (intermediate)">português nativo, inglês intermediário</span></span></div>
+  <div class="l"><span class="t"> </span></div>
 
-<section id="achievements">
-  <div class="wrap">
-    <h2 data-i18n data-pt="Conquistas" data-en="Achievements">Conquistas</h2>
-    <div class="ach">
-      <div class="item"><b>FIRA 2026</b><span data-i18n data-pt="Classificação até a fase Nacional (robótica)" data-en="Qualified to the National phase (robotics)">Classificação até a fase Nacional (robótica)</span></div>
-      <div class="item"><b data-i18n data-pt="Ouro — OBG" data-en="Gold — OBG">Ouro — OBG</b><span data-i18n data-pt="Olimpíada Brasileira de Geografia" data-en="Brazilian Geography Olympiad">Olimpíada Brasileira de Geografia</span></div>
-      <div class="item"><b data-i18n data-pt="Prata — ONEE" data-en="Silver — ONEE">Prata — ONEE</b><span data-i18n data-pt="Olimpíada Nacional em Eficiência Energética" data-en="National Energy Efficiency Olympiad">Olimpíada Nacional em Eficiência Energética</span></div>
-      <div class="item"><b>OBI</b><span data-i18n data-pt="Olimpíada Brasileira de Informática — fase Regional" data-en="Brazilian Informatics Olympiad — Regional phase">Olimpíada Brasileira de Informática — fase Regional</span></div>
-    </div>
-  </div>
-</section>
+  <div class="l"><span class="t"><span class="mk">## </span><span class="h2" data-pt="conquistas" data-en="achievements">conquistas</span></span></div>
+  <div class="l"><span class="t"><span class="mk">- </span><span class="ok">2026</span>  <span data-pt="FIRA — fase nacional de robótica" data-en="FIRA — national robotics phase">FIRA — fase nacional de robótica</span></span></div>
+  <div class="l"><span class="t"><span class="mk">- </span><span class="ok" data-pt="ouro " data-en="gold ">ouro </span>  <span data-pt="Olimpíada Brasileira de Geografia (OBG)" data-en="Brazilian Geography Olympiad (OBG)">Olimpíada Brasileira de Geografia (OBG)</span></span></div>
+  <div class="l"><span class="t"><span class="mk">- </span><span class="ok" data-pt="prata" data-en="silver">prata</span>  <span data-pt="Olimpíada Nacional em Eficiência Energética (ONEE)" data-en="National Energy Efficiency Olympiad (ONEE)">Olimpíada Nacional em Eficiência Energética (ONEE)</span></span></div>
+  <div class="l"><span class="t"><span class="mk">- </span><span class="ok">obi </span>  <span data-pt="Olimpíada Brasileira de Informática — fase regional" data-en="Brazilian Informatics Olympiad — regional phase">Olimpíada Brasileira de Informática — fase regional</span></span></div>
+  <div class="l"><span class="t"> </span></div>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2 data-i18n data-pt="Contato" data-en="Contact">Contato</h2>
-    <div class="big" data-i18n data-pt="Vamos conversar." data-en="Let's talk.">Vamos conversar.</div>
-    <p data-i18n
-       data-pt="Aberto a estágios em desenvolvimento, redes/segurança ou dados. Respondo rápido por e-mail e LinkedIn."
-       data-en="Open to internships in development, networks/security or data. I reply quickly by email and LinkedIn.">
-       Aberto a estágios em desenvolvimento, redes/segurança ou dados. Respondo rápido por e-mail e LinkedIn.</p>
-    <div class="clinks">
-      <a class="btn primary" href="mailto:josefranciscomariano.santos@gmail.com">E-mail</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/jose-francisco-mariano" target="_blank">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/Jose-Francisco-Mariano-Dos-Santos" target="_blank">GitHub</a>
-      <a class="btn ghost" href="curriculo.pdf" target="_blank" data-i18n data-pt="Currículo (PDF)" data-en="Résumé (PDF)">Currículo (PDF)</a>
-    </div>
-  </div>
-</section>
+  <div class="l"><span class="t"><span class="mk">## </span><span class="h2" data-pt="contato" data-en="contact">contato</span></span></div>
+  <div class="l"><span class="t"><a href="mailto:josefranciscomariano.santos@gmail.com">josefranciscomariano.santos@gmail.com</a></span></div>
+  <div class="l"><span class="t"><a href="https://www.linkedin.com/in/jose-francisco-mariano" target="_blank">linkedin.com/in/jose-francisco-mariano</a></span></div>
 
-<footer>
-  <div class="wrap">© <span id="year"></span> José Francisco Mariano dos Santos · Crato/CE</div>
-</footer>
+  <div class="l e"><span class="t"> </span></div>
+  <div class="l e"><span class="t"> </span></div>
+  <div class="l e"><span class="t"> </span></div>
+</main>
+
+<div class="st">
+  <span class="mode">NORMAL</span>
+  <span class="hide-s g">main</span>
+  <span>portfolio.md</span>
+  <span class="sp"></span>
+  <span class="hide-s g">utf-8</span>
+  <span class="g" id="stlang">pt-br</span>
+  <span class="pos" id="pos">1:1  Top</span>
+</div>
+<div class="cmd" id="cmd"></div>
 
 <script>
-  // Alternância de idioma PT/EN
-  var lang = localStorage.getItem('lang') || 'pt';
-  function applyLang(l){
+  var T = {
+    pt: { hint: "j/k rola · gg topo · G fim · clique nos links", lang: "pt-br" },
+    en: { hint: "j/k scroll · gg top · G bottom · links are clickable", lang: "en" }
+  };
+  var lang = localStorage.getItem('lang') || ((navigator.language||'pt').slice(0,2)==='pt' ? 'pt' : 'en');
+  var btn = document.getElementById('lang'), cmd = document.getElementById('cmd');
+
+  function setLang(l){
+    lang = l; localStorage.setItem('lang', l);
     document.documentElement.lang = l;
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var v = el.getAttribute('data-'+l);
-      if(v!==null) el.textContent = v;
-    });
-    document.getElementById('langBtn').textContent = (l==='pt') ? 'EN' : 'PT';
-    localStorage.setItem('lang', l);
+    document.querySelectorAll('[data-pt]').forEach(function(el){ el.textContent = el.getAttribute('data-'+l); });
+    btn.innerHTML = l==='pt' ? '<b>pt</b> en' : 'pt <b>en</b>';
+    document.getElementById('stlang').textContent = T[l].lang;
+    cmd.textContent = T[l].hint;
   }
-  document.getElementById('langBtn').addEventListener('click', function(){
-    lang = (lang==='pt') ? 'en' : 'pt';
-    applyLang(lang);
+  btn.onclick = function(){ setLang(lang==='pt' ? 'en' : 'pt'); };
+  setLang(lang);
+
+  // posição tipo vim: linha sob o mouse + Top/Bot/%
+  var lines = Array.prototype.slice.call(document.querySelectorAll('.l:not(.e)'));
+  var cur = 1, pos = document.getElementById('pos');
+  function pct(){
+    var max = document.documentElement.scrollHeight - innerHeight;
+    if (max <= 0 || scrollY <= 0) return 'Top';
+    if (scrollY >= max - 2) return 'Bot';
+    return Math.round(scrollY / max * 100) + '%';
+  }
+  function upd(){ pos.textContent = cur + ':1  ' + pct(); }
+  lines.forEach(function(el, i){ el.addEventListener('mouseenter', function(){ cur = i + 1; upd(); }); });
+  addEventListener('scroll', upd, {passive:true});
+
+  // teclas
+  var last = '';
+  addEventListener('keydown', function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var step = parseFloat(getComputedStyle(document.body).fontSize) * 1.75 * 3;
+    if (e.key === 'j') scrollBy(0, step);
+    else if (e.key === 'k') scrollBy(0, -step);
+    else if (e.key === 'G') scrollTo(0, document.documentElement.scrollHeight);
+    else if (e.key === 'g' && last === 'g') { scrollTo(0, 0); e.key = ''; }
+    last = e.key;
   });
-  applyLang(lang);
-  document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
