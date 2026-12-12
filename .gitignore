@@ -10,3 +10,8 @@ graphify-out/
 .obsidian/
 .vscode/
 .idea/
+
+# --- dados locais do painel do cms-neovim (versões anteriores e excluídos)
+.historico/
+.lixeira/
+.cms/
